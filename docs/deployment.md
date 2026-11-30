@@ -181,7 +181,9 @@ restrict,command="bash /opt/empioner/scripts/ops/ssh-deploy.sh" ssh-ed25519 PUBL
 `EMPIONER_DEPLOY_SSH_KEY` (закрытый ключ целиком). Для сборки остаются
 `DOCKERHUB_USERNAME` и `DOCKERHUB_TOKEN`. SSH host key закреплён в
 `.github/empioner-known-hosts`; при замене VPS его необходимо независимо сверить
-и обновить. Никогда не подменять проверку ключа автоматическим `ssh-keyscan`.
+и обновить. Деплой подключается к порту 2222; при необходимости другой порт
+задаётся repository variable `EMPIONER_DEPLOY_PORT`. Никогда не подменять проверку
+ключа автоматическим `ssh-keyscan`.
 Сначала проверить подключение и только после этого установить repository variable
 `EMPIONER_DEPLOY_ENABLED=true`. Runtime secrets остаются на VPS.
 
